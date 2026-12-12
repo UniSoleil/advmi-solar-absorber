@@ -1,0 +1,30 @@
+{
+  "config": {
+    "seeds": {
+      "initial_queries": 42,
+      "gp": 42
+    },
+    "initial_size": 10,
+    "refit_interval": 10,
+    "pilot_budget": 30
+  },
+  "methods": {
+    "random": {
+      "seconds": 0.005946453999058576,
+      "best": -0.20000000000000018,
+      "warnings": []
+    },
+    "element_fraction": {
+      "seconds": 0.2812527569985832,
+      "best": -0.17000000000000015,
+      "warnings": []
+    },
+    "magpie": {
+      "seconds": 0.2899469580006553,
+      "best": -0.10000000000000009,
+      "warnings": []
+    }
+  },
+  "exact_replay": true,
+  "ei_quadrature": true
+}

@@ -53,3 +53,9 @@ class GapGP:
         """Return objective mean and predictive SD including white noise, in eV."""
         mean, std = self.model.predict(self.scaler.transform(X), return_std=True)
         return self.center + self.scale * mean, self.scale * std
+
+    def predict_latent(self, X):
+        """Return latent objective moments, removing WhiteKernel variance."""
+        mean, sd = self.model.predict(self.scaler.transform(X), return_std=True)
+        variance = sd**2 - self.model.kernel_.k2.noise_level
+        return self.center + self.scale * mean, self.scale * np.sqrt(np.maximum(variance, 0))

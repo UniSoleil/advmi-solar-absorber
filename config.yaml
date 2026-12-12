@@ -3,3 +3,4 @@ seeds:
   gp: 42
 initial_size: 10
 refit_interval: 10
+pilot_budget: 30
