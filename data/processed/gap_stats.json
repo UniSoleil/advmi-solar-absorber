@@ -1,0 +1,82 @@
+{
+  "missing": {
+    "composition": 0,
+    "gap expt": 0
+  },
+  "invalid_compositions": 0,
+  "duplicate_formula_strings": 0,
+  "original": {
+    "rows": 4604,
+    "zero": {
+      "count": 2450,
+      "percent": 53.21
+    },
+    "1.1-1.7": {
+      "count": 361,
+      "percent": 7.84
+    },
+    "1.35-1.45": {
+      "count": 84,
+      "percent": 1.82
+    }
+  },
+  "cleaned": {
+    "rows": 4601,
+    "zero": {
+      "count": 2449,
+      "percent": 53.23
+    },
+    "1.1-1.7": {
+      "count": 361,
+      "percent": 7.85
+    },
+    "1.35-1.45": {
+      "count": 84,
+      "percent": 1.83
+    }
+  },
+  "duplicate_compositions": 3,
+  "duplicate_groups": [
+    {
+      "measurements": [
+        {
+          "composition": "Cu1.8S1",
+          "gap expt": 2.3
+        },
+        {
+          "composition": "Cu9S5",
+          "gap expt": 0.0
+        }
+      ],
+      "median_eV": 1.15
+    },
+    {
+      "measurements": [
+        {
+          "composition": "In1.5Cu0.5Se2.5",
+          "gap expt": 1.24
+        },
+        {
+          "composition": "In3CuSe5",
+          "gap expt": 0.6
+        }
+      ],
+      "median_eV": 0.92
+    },
+    {
+      "measurements": [
+        {
+          "composition": "Te0.5Se0.5",
+          "gap expt": 1.0
+        },
+        {
+          "composition": "TeSe",
+          "gap expt": 1.58
+        }
+      ],
+      "median_eV": 1.29
+    }
+  ],
+  "rows_merged": 3,
+  "intervals": "inclusive, eV"
+}
