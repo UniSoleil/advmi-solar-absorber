@@ -1,0 +1,37 @@
+{
+  "config": {
+    "seeds": {
+      "initial_queries": 42,
+      "gp": 42,
+      "campaign": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "initial_size": 10,
+    "refit_interval": 10,
+    "pilot_budget": 30,
+    "campaign_budget": 150
+  },
+  "seconds": 8.686960184000782,
+  "sha256": "a2ada4e7e23b12ec9af051973edbaac462638f5c8a031a99455fdf7c014ed5a8",
+  "warnings": []
+}

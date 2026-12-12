@@ -61,12 +61,12 @@ class Oracle:
         return float(value)
 
 
-def search(seed, method, X, initial, rng, oracle, cfg):
+def search(seed, method, X, initial, rng, oracle, cfg, *, budget=None):
     records, observed = [], {}
     best = -np.inf
     gp = GapGP(cfg["seeds"]["gp"], cfg["refit_interval"])
     pool = X.index
-    for i in range(cfg["pilot_budget"]):
+    for i in range(cfg["pilot_budget"] if budget is None else budget):
         mu = sigma = score = np.nan
         if i < len(initial):
             key = initial[i]
@@ -82,7 +82,8 @@ def search(seed, method, X, initial, rng, oracle, cfg):
                 scaler = gp.scaler
             else:
                 assert gp.scaler is scaler
-                np.testing.assert_array_equal(theta, gp.model.kernel_.theta)
+                assert gp.model.optimizer is None
+                np.testing.assert_allclose(theta, gp.model.kernel_.theta, atol=1e-14, rtol=1e-14)
             means, stds = gp.predict_latent(X.loc[pool])
             scores = expected_improvement(means, stds, best)
             j = int(np.argmax(scores))
