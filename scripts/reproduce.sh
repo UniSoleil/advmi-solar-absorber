@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 work=$(mktemp -d)
 echo "Reproduction directory: $work"
-git clone --local --no-checkout . "$work"
+git clone --local --no-hardlinks --no-checkout . "$work"
 cd "$work"
 git restore --source=HEAD --staged --worktree -- scripts config.yaml environment.yml .gitignore
 test ! -e results && test ! -e data && test ! -e figures || exit 1
