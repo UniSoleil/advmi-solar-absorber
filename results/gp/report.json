@@ -1,0 +1,108 @@
+{
+  "config": {
+    "seeds": {
+      "initial_queries": 42,
+      "gp": 42
+    },
+    "initial_size": 10,
+    "refit_interval": 10
+  },
+  "sklearn": "1.9.1",
+  "models": {
+    "element_fraction": {
+      "queried_ids": [
+        "BaPrO3",
+        "BaTi14O28",
+        "BeGaRh2",
+        "Cs2Hg6S7",
+        "KBaAsSe3",
+        "KGaSnSe4",
+        "Ni3S4",
+        "Rb3Mn",
+        "SmIn2Rh",
+        "Ti4O5"
+      ],
+      "constant_training_features": 99,
+      "kernel": "1**2 * Matern(length_scale=2.48, nu=2.5) + WhiteKernel(noise_level=1.03e-06)",
+      "length_scale": 2.4832029658013006,
+      "signal_variance_normalized": 1.0026012198601006,
+      "noise_variance_normalized": 1.0276107365254193e-06,
+      "signal_variance_eV2": 0.21693884154844909,
+      "noise_variance_eV2": 2.223503007264241e-07,
+      "predictions": {
+        "mean_eV": {
+          "count": 4591.0,
+          "mean": -1.1036416070852855,
+          "std": 0.09325287611474602,
+          "min": -1.411887588258649,
+          "25%": -1.1560716275933782,
+          "50%": -1.1388810911670573,
+          "75%": -1.0400880255305633,
+          "max": -0.2350148581834658
+        },
+        "std_eV": {
+          "count": 4591.0,
+          "mean": 0.4145942047723556,
+          "std": 0.045454207740222345,
+          "min": 0.033025226607365815,
+          "25%": 0.41343681372240987,
+          "50%": 0.4168127868302312,
+          "75%": 0.4425203020638435,
+          "max": 0.46576717760947484
+        }
+      },
+      "fit_seconds": 0.062190292999730445,
+      "predict_seconds": 0.018602983000164386,
+      "convergence_warnings": [],
+      "other_warnings": []
+    },
+    "magpie": {
+      "queried_ids": [
+        "BaPrO3",
+        "BaTi14O28",
+        "BeGaRh2",
+        "Cs2Hg6S7",
+        "KBaAsSe3",
+        "KGaSnSe4",
+        "Ni3S4",
+        "Rb3Mn",
+        "SmIn2Rh",
+        "Ti4O5"
+      ],
+      "constant_training_features": 13,
+      "kernel": "0.991**2 * Matern(length_scale=4.8, nu=2.5) + WhiteKernel(noise_level=0.0102)",
+      "length_scale": 4.801776186607996,
+      "signal_variance_normalized": 0.9827591104984402,
+      "noise_variance_normalized": 0.010153531969171608,
+      "signal_variance_eV2": 0.21264548529321045,
+      "noise_variance_eV2": 0.0021969806333614755,
+      "predictions": {
+        "mean_eV": {
+          "count": 4591.0,
+          "mean": -1.0276211118486438,
+          "std": 0.08277716063591134,
+          "min": -1.3936181772757918,
+          "25%": -1.0522341219601392,
+          "50%": -1.0426744754146762,
+          "75%": -1.0291402441323414,
+          "max": -0.2709415029106784
+        },
+        "std_eV": {
+          "count": 4591.0,
+          "mean": 0.4557841446523305,
+          "std": 0.024167754867003212,
+          "min": 0.08394346423150637,
+          "25%": 0.4584093408235086,
+          "50%": 0.46276976023903993,
+          "75%": 0.46347093876218587,
+          "max": 0.4635110202837216
+        }
+      },
+      "fit_seconds": 0.020164846999250585,
+      "predict_seconds": 0.011536483998497715,
+      "convergence_warnings": [],
+      "other_warnings": []
+    }
+  },
+  "elapsed_seconds": 0.2904839099974197
+}

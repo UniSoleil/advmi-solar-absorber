@@ -1,0 +1,5 @@
+seeds:
+  initial_queries: 42
+  gp: 42
+initial_size: 10
+refit_interval: 10
