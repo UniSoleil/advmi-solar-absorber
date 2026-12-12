@@ -16,6 +16,8 @@ bo = importlib.import_module("04_bo")
 OUT = bo.ROOT / "results/campaign"
 CHECK = OUT / "checkpoints"
 CFG = yaml.safe_load((bo.ROOT / "config.yaml").read_text())
+# The protocol section documents fixed constants outside the original checkpoint schema.
+PROTOCOL = CFG.pop("protocol")
 
 
 def run(pair):
@@ -35,7 +37,7 @@ def run(pair):
     assert X.index.is_unique and len(X) == 4601
     with (bo.DATA / "labels.csv").open("rb") as f, mmap.mmap(
         f.fileno(), 0, access=mmap.ACCESS_READ
-    ) as buf, threadpool_limits(limits=1), warnings.catch_warnings(record=True) as caught:
+    ) as buf, threadpool_limits(limits=PROTOCOL["search"]["threads_per_worker"]), warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         log = bo.search(seed, method, X, initial, rng, bo.Oracle(buf, X.index), CFG,
                         budget=CFG["campaign_budget"])
@@ -57,10 +59,10 @@ if __name__ == "__main__":
     assert ids[0].equals(ids[1]) and ids[0].is_unique and len(ids[0]) == 4601
     print("4601 aligned IDs, freezing initial samples by seed", flush=True)
     pairs = [(s, m) for s in CFG["seeds"]["campaign"] for m in bo.METHODS]
-    with ProcessPoolExecutor(max_workers=6) as workers:
+    with ProcessPoolExecutor(max_workers=PROTOCOL["search"]["campaign_workers"]) as workers:
         for status in workers.map(run, pairs):
             print(status, flush=True)
     elapsed = perf_counter()-start
     print("Elapsed seconds", elapsed)
     with (OUT / "runtime.jsonl").open("a") as f:
-        print(json.dumps(dict(seconds=elapsed, workers=6)), file=f)
+        print(json.dumps(dict(seconds=elapsed, workers=PROTOCOL["search"]["campaign_workers"])), file=f)

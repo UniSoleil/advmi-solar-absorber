@@ -6,3 +6,68 @@ initial_size: 10
 refit_interval: 10
 pilot_budget: 30
 campaign_budget: 150
+
+# Fixed protocol recorded for audit. The scripts implement these constants.
+protocol:
+  data:
+    name: matbench_expt_gap
+    archive_sha256: 783e7d1461eb83b00b2f2942da4b95fda5e58a0d1ae26b581c24cf8a82ca75b2
+    raw_rows: 4604
+    columns: [composition, gap expt]
+    strict_compositions: true
+    ratio_significant_digits: 14
+    duplicate_key: normalized_elemental_ratios
+    duplicate_gap: median
+    duplicate_id: first_formula
+    gap_decimals: 12
+    keep_zero_gaps: true
+    cleaned_rows: 4601
+    raw_histogram_bins: 40
+    clean_bin_width_eV: 0.1
+    broad_window_eV: [1.1, 1.7]
+  features:
+    element_fraction: {class: ElementFraction, count: 118}
+    magpie: {class: ElementProperty, preset: magpie, impute_nan: false, count: 132}
+    retain_constants: true
+    sum_tolerance: 1.0e-12
+  objective:
+    function: negative_absolute_error
+    optimum_eV: 1.4
+    inclusive_hit_eV: [1.35, 1.45]
+  gp:
+    implementation: GaussianProcessRegressor
+    kernel: ConstantKernel * Matern + WhiteKernel
+    isotropic: true
+    nu: 2.5
+    signal_variance: {initial: 1.0, bounds: [1.0e-4, 1.0e+4]}
+    length_scale: {initial: 10.0, bounds: [0.01, 1.0e+4]}
+    noise_variance: {initial: 0.01, bounds: [1.0e-6, 10.0]}
+    alpha: 1.0e-10
+    optimizer: fmin_l_bfgs_b
+    restarts: 2
+    input_scaler: StandardScaler
+    objective_scaling: manual_mean_and_population_sd
+    constant_scale: 1.0
+    training: queried_only
+    freeze_between_refits: [input_scaler, objective_scaling, kernel_parameters]
+  search:
+    methods: [random, element_fraction, magpie]
+    sampling: numpy_default_rng_without_replacement
+    shared_initial_ids: true
+    budget_includes_initial: true
+    early_stop: false
+    acquisition: expected_improvement_maximization
+    xi: 0.0
+    uncertainty: latent
+    zero_sd: positive_part_of_mean_minus_incumbent
+    tie_break: first_remaining_in_source_order
+    campaign_workers: 6
+    threads_per_worker: 1
+  analysis:
+    checkpoints: [10, 30, 50, 100, 150]
+    sd_ddof: 1
+    censoring: administrative_at_campaign_budget
+    acceleration: random_restricted_mean_divided_by_method_restricted_mean
+    exploration_windows: [[1, 150], [11, 150], [11, 30], [31, 50], [51, 100], [101, 150]]
+    case: latest_successful_gp_first_hit
+    case_windows: [[11, 50], [41, 50], [51, 60], [51, 100], [101, 144], [145, 150]]
